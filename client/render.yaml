@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: smartcart-mcp-server
+    runtime: python
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: python mcp_server/main.py
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: MYSQL_DATABASE
+        sync: false
+      - key: MYSQL_PORT
+        sync: false
+
+  - type: web
+    name: smartcart-frontend
+    runtime: python
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run frontend/app.py --server.port $PORT --server.address 0.0.0.0
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: MCP_SERVER_URL
+        sync: false

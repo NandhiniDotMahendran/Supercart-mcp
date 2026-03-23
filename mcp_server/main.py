@@ -8,15 +8,16 @@ import numpy as np
 from dotenv import load_dotenv
 load_dotenv()
 
-mcp = FastMCP("smartcart", host="127.0.0.1", port=8000)
-
+PORT = int(os.getenv("PORT", 8000))
+mcp = FastMCP("smartcart", host="0.0.0.0", port=PORT)
 # ── MySQL ───────────────────────────────────────────────────
 def get_db():
     return mysql.connector.connect(
         host=os.getenv("MYSQL_HOST"),
         user=os.getenv("MYSQL_USER"),
         password=os.getenv("MYSQL_PASSWORD"),
-        database=os.getenv("MYSQL_DATABASE")
+        database=os.getenv("MYSQL_DATABASE"),
+        port=int(os.getenv("MYSQL_PORT", 3306))
     )
 
 def fetch_all_products():

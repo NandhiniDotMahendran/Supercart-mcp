@@ -91,11 +91,10 @@ async def execute_tool(session, tool_name, tool_input):
 async def chat_with_mcp(user_message: str, history: list, status_callback) -> tuple[str, list]:
     """Polish 1 + 2 — Error handling + live status updates"""
     try:
-        async with sse_client(
-            "http://127.0.0.1:8000/sse",
-            timeout=60,
-            sse_read_timeout=60
-        ) as (read, write):
+        MCP_URL = os.getenv("MCP_SERVER_URL", "http://127.0.0.1:8000/sse")
+        async with sse_client(MCP_URL, timeout=60, sse_read_timeout=60) as (read, write):
+        
+        
             async with ClientSession(read, write) as session:
                 await session.initialize()
                 tools = await get_mcp_tools(session)
